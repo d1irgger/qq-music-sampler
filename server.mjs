@@ -388,6 +388,15 @@ async function handleApi(req, res, url) {
     sendJson(res, 200, { ok: true, service: 'qq-music-sampler', hasCookie: Boolean(cookie) });
     return;
   }
+  if (pathname === '/api/shutdown' && req.method === 'POST') {
+    if (!sameOrigin(req)) throw new HttpError(403, 'BAD_ORIGIN', '只接受来自本机页面的请求。');
+    cookie = '';
+    cookieVersion += 1;
+    resetSessionCaches();
+    res.once('finish', () => setTimeout(() => process.exit(0), 120));
+    sendJson(res, 200, { ok: true });
+    return;
+  }
   if (pathname === '/api/cookie') {
     if (!sameOrigin(req)) throw new HttpError(403, 'BAD_ORIGIN', '只接受来自本机页面的请求。');
     if (req.method === 'POST') {
@@ -460,8 +469,18 @@ const server = http.createServer(async (req, res) => {
 
 function openInBrowser(url) {
   if (process.env.QMS_NO_BROWSER === '1') return;
-  if (process.platform === 'win32') spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref();
-  else if (process.platform === 'darwin') spawn('open', [url], { detached: true, stdio: 'ignore' }).unref();
+  if (process.platform === 'win32') {
+    // Let the Windows shell hand the URL to the default browser without creating a console window.
+    const opener = spawn('explorer.exe', [url], { detached: true, stdio: 'ignore', windowsHide: true });
+    opener.on('error', () => {
+      try {
+        spawn('cmd.exe', ['/d', '/c', 'start', '', url], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
+      } catch {}
+    });
+    opener.unref();
+    return;
+  }
+  if (process.platform === 'darwin') spawn('open', [url], { detached: true, stdio: 'ignore' }).unref();
   else spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
 }
 

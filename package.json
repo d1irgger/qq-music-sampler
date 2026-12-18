@@ -1,6 +1,6 @@
 {
   "name": "qq-music-sampler",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "本地 QQ 音乐歌单试听切片工具",
