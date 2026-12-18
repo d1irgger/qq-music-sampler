@@ -1,0 +1,25 @@
+# Build output and release artifacts (portable zip belongs in GitHub Releases)
+dist/
+out/
+release/
+
+# Bundled runtimes are only shipped inside release archives
+runtime/
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local secrets and Cookie files — never commit credentials
+.env
+.env.*
+cookies.txt
+*.cookie
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
