@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "本地 QQ 音乐歌单试听切片工具",
+  "license": "MIT",
   "scripts": {
     "start": "node server.mjs --open",
     "serve": "node server.mjs"

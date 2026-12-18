@@ -93,6 +93,7 @@ Cookie 只保存在本机 Node 服务的内存中，不写入磁盘、不回显�
 ```text
 qq-music-sampler/
 ├── .gitignore
+├── LICENSE                   # MIT License
 ├── README.md
 ├── package.json              # 项目信息与启动脚本
 ├── server.mjs                # 本地 HTTP 服务：歌单解析、Cookie 会话、音频代理
@@ -117,4 +118,8 @@ qq-music-sampler/
 
 ## License
 
-本仓库暂未添加开源许可证文件，默认保留全部权利。如果计划让其他人自由使用、修改或再分发源码，请由仓库所有者选择并补充合适的许可证（例如 MIT 或 Apache-2.0）。便携包内的 Node.js 运行时遵循其自带的 `runtime/NODE-LICENSE.txt`。
+本项目源代码采用 [MIT License](LICENSE)，Copyright (c) 2026 d1irgger。
+
+你可以自由使用、复制、修改、合并、发布、分发、再许可和销售本软件的副本，但需要保留版权声明和许可声明；软件按“原样”提供，不附带任何明示或暗示的担保。
+
+便携包内的 Node.js 运行时是独立的第三方组件，遵循随包附带的 `runtime/NODE-LICENSE.txt`，不受本项目 MIT 许可证替代。
