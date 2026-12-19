@@ -41,5 +41,5 @@ If ready Then
   End If
   On Error GoTo 0
 Else
-  MsgBox "The local service did not start." & vbCrLf & "The port may be in use. Run start-debug.cmd to see the error.", vbExclamation, "QQ Music Sampler"
+  MsgBox "The local service did not start." & vbCrLf & "Make sure the selected port is free, then try again.", vbExclamation, "QQ Music Sampler"
 End If

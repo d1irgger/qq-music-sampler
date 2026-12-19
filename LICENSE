@@ -1,21 +1,21 @@
-MIT License
+歌单切片署名许可协议（QQ Music Sampler Attribution License）1.0
 
-Copyright (c) 2026 d1irgger
+版权所有 (c) 2026 d1irgger。保留所有权利。
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+在遵守本协议全部条件的前提下，版权所有者授予任何个人或组织一项非独占、全球范围、免许可费的权利，可以：
+1. 使用、复制、修改「歌单切片 · QQ 音乐快速试听」（仓库名 qq-music-sampler，以下称“本项目”）的源代码、文档和发布包，并创作衍生作品；
+2. 将本项目及衍生作品用于个人或商业目的；
+3. 发布、分发或提供本项目及衍生作品，包括修改版、衍生软件以及集成到其他产品中的版本。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+行使上述权利须遵守以下条件：
+1. 显著署名：任何修改、发布、分发或提供衍生作品时，必须在衍生作品的 README、项目主页、软件“关于”页面或随附文档等对接收者清晰可见的位置，使用如下或实质等同的文字标明来源：
+   “本项目基于 d1irgger 的「歌单切片 · QQ 音乐快速试听」（https://github.com/d1irgger/qq-music-sampler）开发。”
+   如仅原样分发，可使用“本项目使用了 d1irgger 的「歌单切片」（https://github.com/d1irgger/qq-music-sampler）”。署名须保留作者名称 d1irgger 和项目链接，不得仅在源文件中放置不易发现的注释代替上述署名。
+2. 保留声明：必须保留本项目原有的版权、许可和免责声明，不得删除、篡改或遮蔽原作者署名。
+3. 说明修改：修改版应明确说明其与原始项目的区别，不得暗示修改版由原作者发布、维护或获得原作者背书。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+如违反上述任一条件，你无权依据本协议使用、复制、修改或分发本项目；版权所有者保留追究侵权责任及要求停止侵权、消除影响的权利。
+
+在适用法律允许的最大范围内，本软件按“现状”提供，不附带任何明示或暗示的担保；版权所有者不对因使用本软件产生的任何损失承担责任。
+
+本协议不改变随包第三方组件（包括 Node.js 运行时）自身许可证赋予的权利和义务，详见 runtime/NODE-LICENSE.txt。此前已按 MIT License 发布的版本仍适用其原有许可。

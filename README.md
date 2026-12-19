@@ -27,7 +27,7 @@
 
 适用于 64 位 Windows，不需要安装 Node.js、Python 或管理员权限。
 
-1. 从本仓库的 **Releases** 下载 `qq-music-sampler-portable.zip`。
+1. 从本仓库的 **Releases** 下载 `qq-music-sampler.zip`，并可同时下载 `qq-music-sampler.zip.sha256` 核对文件哈希。
 2. 解压到任意可写目录，例如桌面或 `D:\Tools\`。
 3. 进入 `qq-music-sampler` 文件夹，双击 `start.vbs`。服务会在后台静默启动，**不会弹出黑色命令窗口**。
 4. 稍等片刻，默认浏览器会自动打开 <http://127.0.0.1:3218>。
@@ -99,7 +99,7 @@ Cookie 只保存在本机 Node 服务的内存中，不写入磁盘、不回显�
 ```text
 qq-music-sampler/
 ├── .gitignore
-├── LICENSE                   # MIT License
+├── LICENSE                   # 歌单切片署名许可协议（二次开发和再分发须署名）
 ├── README.md
 ├── package.json              # 项目信息与启动脚本
 ├── server.mjs                # 本地 HTTP 服务：歌单解析、Cookie 会话、音频代理
@@ -113,14 +113,26 @@ qq-music-sampler/
 ├── docs/
 │   └── preview.webp          # README 首页预览（不含个人歌单信息）
 └── dist/                     # 本地打包输出，已忽略，不提交到 Git
-    └── qq-music-sampler-portable.zip
+    ├── qq-music-sampler.zip
+    └── qq-music-sampler.zip.sha256
 ```
 
+便携发布包仅包含运行所需的程序、静态资源、启动脚本，以及项目许可和 Node.js 许可证；不包含仓库说明、截图、开发配置或调试脚本。
 
-## License
+## 版权与使用许可
 
-本项目源代码采用 [MIT License](LICENSE)，Copyright (c) 2026 d1irgger。
+Copyright (c) 2026 d1irgger. All rights reserved.
 
-你可以自由使用、复制、修改、合并、发布、分发、再许可和销售本软件的副本，但需要保留版权声明和许可声明；软件按“原样”提供，不附带任何明示或暗示的担保。
+本项目「歌单切片 · QQ 音乐快速试听」采用自定义的 [歌单切片署名许可协议](LICENSE)。在遵守该协议的前提下，你可以使用、复制、修改本项目，进行二次开发或集成到其他项目，也可以发布、分发衍生作品并用于个人或商业用途。完整条款以 [LICENSE](LICENSE) 为准，核心条件是：
 
-便携包内的 Node.js 运行时是独立的第三方组件，遵循随包附带的 `runtime/NODE-LICENSE.txt`，不受本项目 MIT 许可证替代。
+- **必须显著署名**：修改、发布、分发或提供衍生作品时，请在衍生项目的 README、项目主页、软件“关于”页面或随附文档等清晰可见的位置注明来源：
+
+  > 本项目基于 d1irgger 的「歌单切片 · QQ 音乐快速试听」（https://github.com/d1irgger/qq-music-sampler）开发。
+
+  如果只是原样分发，可写“本项目使用了 d1irgger 的「歌单切片」（https://github.com/d1irgger/qq-music-sampler）”。请保留作者名称 `d1irgger` 和项目链接，不要只放在不易发现的源码注释里。
+- **保留声明**：保留原有的版权、许可和免责声明，不得删除、篡改或遮蔽署名。
+- **说明修改**：修改版应说明与原始项目的区别，不得暗示修改版是原作者发布的官方版本或获得了原作者背书。
+
+未遵守上述条件，不得依据本协议使用、修改或分发本项目。本项目按“现状”提供，不附带任何明示或暗示的担保。
+
+此前已按 MIT License 发布的版本仍适用其原有许可，相关授权不因本次许可变更而撤回。便携包内的 Node.js 运行时是独立第三方组件，继续遵循随包的 `runtime/NODE-LICENSE.txt`，不受本项目的署名许可替代或限制。其他第三方组件遵循其各自随附的许可证。
