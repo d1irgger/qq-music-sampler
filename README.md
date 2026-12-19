@@ -116,12 +116,6 @@ qq-music-sampler/
     └── qq-music-sampler-portable.zip
 ```
 
-## 技术概览
-
-- 后端：单文件 Node.js `server.mjs`，只使用内置模块；提供歌单元数据、内存 Cookie 会话、播放授权、Range 音频代理和本机退出接口。
-- 前端：原生 HTML / CSS / JavaScript，无框架、无构建步骤；界面与播放控制全部在 `public/`。
-- 高潮定位：浏览器 Web Audio 将整首音频解码为 PCM，在本地计算能量 / 亮度曲线并选取持续高能窗口；结果只是估算。
-- 便携版：官方 Node.js 运行时 + 项目源码 + 许可证压缩为 ZIP，供 GitHub Releases 分发。
 
 ## License
 
