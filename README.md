@@ -4,6 +4,8 @@
 
 亮色 Apple Music 风格界面 · Windows 本地运行 · 零 npm 依赖 · 不需要上传歌单或 Cookie 到第三方服务。
 
+> **推荐：** [quick-classify](https://github.com/d1irgger/quick-classify) 是由本项目分叉而来的快捷分类项目，推荐使用。
+
 ![歌单切片首页预览](docs/preview.webp)
 
 > 程序不内置、不预填任何人的歌单。首次打开是空白输入页，请粘贴你自己的 QQ 音乐歌单链接或数字 ID。
