@@ -2,9 +2,11 @@
 
 把长歌单变成一首一小段的试听流。读取 QQ 音乐歌单后，每首只播放开头 30 秒或自动估算的高潮片段，播完自动切下一首，用来快速筛选歌单。
 
+亮色 Apple Music 风格界面 · Windows 本地运行 · 零 npm 依赖 · 不需要上传歌单或 Cookie 到第三方服务。
+
 ![歌单切片首页预览](docs/preview.webp)
 
-> 首次打开是空白输入页，请粘贴你自己的 QQ 音乐歌单链接或数字 ID。
+> 程序不内置、不预填任何人的歌单。首次打开是空白输入页，请粘贴你自己的 QQ 音乐歌单链接或数字 ID。
 
 ## 功能
 
@@ -84,12 +86,41 @@ Cookie 只保存在本机 Node 服务的内存中，不写入磁盘、不回显�
 
 ## 已知限制
 
+- **真实 VIP Cookie 播放尚未完成有效账号实测。** 已验证表单保存 / 清除、掩码显示与失败提示，但受账号凭据限制，没有用真实有效 VIP Cookie 做自动化播放验收。不同歌曲还受会员权益、版权和上下架状态影响。
 - QQ 音乐没有面向个人开放完整的官方播放 SDK；本项目使用其网页端非官方接口，可能限流、变更或失效，也可能存在账号风控风险。本项目与腾讯、QQ 音乐或 Apple 无关联。
 - 「高潮」是本地启发式估算，不理解歌词或官方曲式；不同片段长度可能选中不同的高能量段落，不保证准确。
 - 首次以高潮模式播放某首歌需要下载整首 128 kbps MP3 并在浏览器里解码，通常需要几秒；结果按歌曲和时长缓存在 `localStorage`。整张大型歌单（数百至上千首）全部首次分析会消耗较多时间和流量。
 - 主要在 Windows + Microsoft Edge 桌面环境验证；其他浏览器、移动设备和多人同时使用未做完整测试。
 - 便携版当前只提供 Windows x64 压缩包，不是单文件 EXE，也没有代码签名；首次运行若遇到 SmartScreen 提示，请只从本仓库 Releases 获取压缩包并核对校验值。
 
+## 目录结构
+
+```text
+qq-music-sampler/
+├── .gitignore
+├── LICENSE                   # MIT License
+├── README.md
+├── package.json              # 项目信息与启动脚本
+├── server.mjs                # 本地 HTTP 服务：歌单解析、Cookie 会话、音频代理
+├── start.vbs                 # Windows 无窗口启动：隐藏运行并自动打开浏览器
+├── start-debug.cmd           # 调试用可见控制台启动脚本
+├── public/
+│   ├── index.html            # 页面结构
+│   ├── styles.css            # 亮色主题、响应式布局、卡片自适应密度
+│   ├── app.js                # 播放状态机、高潮估算、音量与 Cookie 表单
+│   └── favicon.svg           # 站点图标
+├── docs/
+│   └── preview.webp          # README 首页预览（不含个人歌单信息）
+└── dist/                     # 本地打包输出，已忽略，不提交到 Git
+    └── qq-music-sampler-portable.zip
+```
+
+## 技术概览
+
+- 后端：单文件 Node.js `server.mjs`，只使用内置模块；提供歌单元数据、内存 Cookie 会话、播放授权、Range 音频代理和本机退出接口。
+- 前端：原生 HTML / CSS / JavaScript，无框架、无构建步骤；界面与播放控制全部在 `public/`。
+- 高潮定位：浏览器 Web Audio 将整首音频解码为 PCM，在本地计算能量 / 亮度曲线并选取持续高能窗口；结果只是估算。
+- 便携版：官方 Node.js 运行时 + 项目源码 + 许可证压缩为 ZIP，供 GitHub Releases 分发。
 
 ## License
 
